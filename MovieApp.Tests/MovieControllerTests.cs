@@ -18,10 +18,10 @@ namespace StoreTests.Controllers
 
         List<MovieViewModel> data = new()
         {
-            new MovieViewModel { Id = 1, ReleaseYear = "2006", Title = "Very Real Movie", Genre = MovieApp.Enums.Genre.Comedy },
-            new MovieViewModel { Id = 2, ReleaseYear = "2020", Title = "Very Real Movie 2", Genre = MovieApp.Enums.Genre.Tragedy },
-            new MovieViewModel { Id = 3, ShortDescription = "Just your typical romance.", Title = "Something, something Love", Genre = MovieApp.Enums.Genre.Romance },
-            new MovieViewModel { Id = 4, Title = ".gitignore: The Movie", Genre = MovieApp.Enums.Genre.Horror }
+            new MovieViewModel { Id = 1, ReleaseDate = new System.DateTime(2006, 1, 1), Title = "Very Real Movie", Genre = MovieApp.Enums.Genre.Comedy },
+            new MovieViewModel { Id = 2, ReleaseDate = new System.DateTime(2020, 1, 1), Title = "Very Real Movie 2", Genre = MovieApp.Enums.Genre.Tragedy },
+            new MovieViewModel { Id = 3, ReleaseDate = new System.DateTime(2015, 6, 15), ShortDescription = "Just your typical romance.", Title = "Something, something Love", Genre = MovieApp.Enums.Genre.Romance },
+            new MovieViewModel { Id = 4, ReleaseDate = new System.DateTime(2022, 10, 31), Title = ".gitignore: The Movie", Genre = MovieApp.Enums.Genre.Horror }
         };
 
         public MovieControllerTests()
@@ -79,7 +79,7 @@ namespace StoreTests.Controllers
             result.Model.Should().NotBeNull();
             model.Id.Should().Be(movie.Id);
             model.Genre.Should().Be(movie.Genre);
-            model.ReleaseYear.Should().Be(movie.ReleaseYear);
+            model.ReleaseDate.Should().Be(movie.ReleaseDate);
             model.ShortDescription.Should().Be(movie.ShortDescription);
             model.Title.Should().Be(movie.Title);
         }
