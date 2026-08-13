@@ -7,7 +7,6 @@ namespace MovieApp.Services
 {
     public class MovieViewModelService : IMovieViewModelService
     {
-
         private readonly IRepository<Movie> _db;
 
         public MovieViewModelService(IRepository<Movie> db)
@@ -18,6 +17,7 @@ namespace MovieApp.Services
         public IEnumerable<MovieViewModel> GetAllMovies()
         {
             var movies = _db.FindAll().ToArray();
+
             if (movies.Any())
             {
                 return movies.Select(x => Map(x));
@@ -29,9 +29,10 @@ namespace MovieApp.Services
         public MovieViewModel GetMovieById(int id)
         {
             var movie = _db.FindByCondition(x => x.Id == id);
+
             if (movie.Any())
             {
-                Map(movie.First());
+                return Map(movie.First());
             }
 
             return null;
@@ -51,10 +52,14 @@ namespace MovieApp.Services
                     Id = movie.Id,
                     Title = movie.Title,
                     Genre = (Enums.Genre)movie.Genre,
+                    ReleaseDate = movie.ReleaseDate,
                     ShortDescription = movie.ShortDescription,
-                    ReleaseYear = movie.ReleaseYear
+                    LongDescription = movie.LongDescription,
+                    Director = movie.Director,
+                    MainCast = movie.MainCast
                 };
             }
+
             return null;
         }
 
@@ -65,8 +70,11 @@ namespace MovieApp.Services
                 Id = model.Id,
                 Title = model.Title,
                 Genre = (Genre)model.Genre,
+                ReleaseDate = model.ReleaseDate,
                 ShortDescription = model.ShortDescription,
-                ReleaseYear = model.ReleaseYear
+                LongDescription = model.LongDescription,
+                Director = model.Director,
+                MainCast = model.MainCast
             };
         }
     }
