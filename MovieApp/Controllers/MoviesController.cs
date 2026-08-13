@@ -53,5 +53,50 @@ namespace MovieApp.Controllers
 
             return View();
         }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var model = _movieService.GetMovieById(id);
+            if (model == null)
+            {
+                return View("NotFound");
+            }
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(MovieViewModel movie)
+        {
+            if (ModelState.IsValid)
+            {
+                _movieService.UpdateMovie(movie);
+                return RedirectToAction("Index");
+            }
+
+            return View(movie);
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var model = _movieService.GetMovieById(id);
+            if (model == null)
+            {
+                return View("NotFound");
+            }
+
+            return View(model);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            _movieService.DeleteMovie(id);
+            return RedirectToAction("Index");
+        }
     }
 }

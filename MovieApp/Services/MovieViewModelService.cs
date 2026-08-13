@@ -43,6 +43,32 @@ namespace MovieApp.Services
             _db.Create(Map(movie));
         }
 
+        public void UpdateMovie(MovieViewModel movie)
+        {
+            var existingMovie = _db.FindByCondition(x => x.Id == movie.Id).FirstOrDefault();
+            if (existingMovie != null)
+            {
+                existingMovie.Title = movie.Title;
+                existingMovie.Genre = (Genre)movie.Genre;
+                existingMovie.ReleaseDate = movie.ReleaseDate;
+                existingMovie.ShortDescription = movie.ShortDescription;
+                existingMovie.LongDescription = movie.LongDescription;
+                existingMovie.Director = movie.Director;
+                existingMovie.MainCast = movie.MainCast;
+
+                _db.Update(existingMovie);
+            }
+        }
+
+        public void DeleteMovie(int id)
+        {
+            var movie = _db.FindByCondition(x => x.Id == id).FirstOrDefault();
+            if (movie != null)
+            {
+                _db.Delete(movie);
+            }
+        }
+
         private static MovieViewModel Map(Movie movie)
         {
             if (movie != null)

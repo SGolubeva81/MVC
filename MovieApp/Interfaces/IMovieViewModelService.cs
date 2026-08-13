@@ -9,5 +9,9 @@ namespace MovieApp.Interfaces
         MovieViewModel GetMovieById(int id);
 
         void AddMovie(MovieViewModel movie);
+
+        void UpdateMovie(MovieViewModel movie);
+
+        void DeleteMovie(int id);
     }
 }
