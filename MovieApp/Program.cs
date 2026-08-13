@@ -9,9 +9,12 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddSingleton<IMovieViewModelService, MovieViewModelService>();
-builder.Services.AddSingleton<IRepository<Movie>, InMemoryMovieData>();
-builder.Services.AddScoped(provider => new MovieDbContext(connectionString));
+builder.Services.AddScoped<IMovieViewModelService, MovieViewModelService>();
+//builder.Services.AddSingleton<IRepository<Movie>, InMemoryMovieData>();
+//builder.Services.AddScoped(provider => new MovieDbContext(connectionString));
+
+builder.Services.AddScoped<MovieDbContext>(provider => new MovieDbContext(connectionString));
+builder.Services.AddScoped<IRepository<Movie>, Repository<Movie>>();
 
 var app = builder.Build();
 

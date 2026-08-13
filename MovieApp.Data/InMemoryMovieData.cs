@@ -12,10 +12,53 @@ namespace MovieApp.Data
         {
             movies = new List<Movie>()
             {
-                new Movie { Id = 1, ReleaseYear = "2006", Title = "Very Real Movie", Genre = Genre.Comedy },
-                new Movie { Id = 2, ReleaseYear = "2020", Title = "Very Real Movie 2", Genre = Genre.Tragedy },
-                new Movie { Id = 3, ShortDescription = "Just your typical romance.", Title = "Something, something Love", Genre = Genre.Romance },
-                new Movie { Id = 4, Title = ".gitignore: The Movie", Genre = Genre.Horror }
+                new Movie
+                {
+                    Id = 1,
+                    Title = "Very Real Movie",
+                    Genre = Genre.Comedy,
+                    ReleaseDate = new DateTime(2006, 1, 1),
+                    ShortDescription = "A very real comedy movie.",
+                    LongDescription = "This is a very long description of a very real movie.",
+                    Director = "John Smith",
+                    MainCast = "John Smith, Jane Doe"
+                },
+
+                new Movie
+                {
+                    Id = 2,
+                    Title = "Very Real Movie 2",
+                    Genre = Genre.Tragedy,
+                    ReleaseDate = new DateTime(2020, 1, 1),
+                    ShortDescription = "A tragic story.",
+                    LongDescription = "This movie tells a dramatic and emotional story.",
+                    Director = "Jane Smith",
+                    MainCast = "Jane Doe, John Doe"
+                },
+
+                new Movie
+                {
+                    Id = 3,
+                    Title = "Something, something Love",
+                    Genre = Genre.Romance,
+                    ReleaseDate = new DateTime(2015, 6, 14),
+                    ShortDescription = "Just your typical romance.",
+                    LongDescription = "Two people meet and unexpectedly fall in love.",
+                    Director = "Alice Brown",
+                    MainCast = "Alice Brown, Bob Wilson"
+                },
+
+                new Movie
+                {
+                    Id = 4,
+                    Title = ".gitignore: The Movie",
+                    Genre = Genre.Horror,
+                    ReleaseDate = new DateTime(2022, 10, 31),
+                    ShortDescription = "A terrifying file nobody remembers creating.",
+                    LongDescription = "A developer discovers that a mysterious .gitignore file has started controlling his life.",
+                    Director = "Chris Green",
+                    MainCast = "Chris Green, Sarah White"
+                }
             };
         }
 
@@ -33,12 +76,16 @@ namespace MovieApp.Data
         public void Update(Movie movie)
         {
             var existing = GetMovieById(movie.Id);
+
             if (existing != null)
             {
-                existing.ReleaseYear = movie.ReleaseYear;
                 existing.Title = movie.Title;
                 existing.Genre = movie.Genre;
+                existing.ReleaseDate = movie.ReleaseDate;
                 existing.ShortDescription = movie.ShortDescription;
+                existing.LongDescription = movie.LongDescription;
+                existing.Director = movie.Director;
+                existing.MainCast = movie.MainCast;
             }
         }
         public IQueryable<Movie> FindAll()
